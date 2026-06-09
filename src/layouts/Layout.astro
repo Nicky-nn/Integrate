@@ -1,0 +1,191 @@
+---
+import { createReader } from "@keystatic/core/reader";
+import { MessageCircleMore } from "lucide-react";
+import keystaticConfig from "../../keystatic.config";
+import "../styles/globals.css";
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+}
+
+const {
+  titulo = "Intégrate Soluciones Informáticas",
+  descripcion = "Soluciones informáticas a medida para empresas modernas.",
+} = Astro.props;
+
+const reader = createReader(process.cwd(), keystaticConfig);
+const siteConfig = await reader.singletons.configuracion.read();
+
+// ── Valores con fallback si no existe configuración guardada ─────────────
+// Colores de marca: principal #2C569F (azul) / secundario #FFD030 (amarillo)
+const colorPrincipal = siteConfig?.colorPrincipal ?? "#2C569F";
+const colorSecundario = siteConfig?.colorSecundario ?? "#FFD030";
+const menuItems = siteConfig?.menu ?? [];
+const logoPath = siteConfig?.logo ?? "/images/Logo%20HR%20Integrate.svg";
+---
+
+<!doctype html>
+<!--
+  Las variables CSS se inyectan aquí en el atributo style de <html>.
+  Esto las hace disponibles en CUALQUIER descendiente vía var(--color-*),
+  sin necesidad de <style define:vars> con ámbito de componente.
+
+  tailwind.config.mjs mapea:
+    colors.principal  → 'var(--color-principal)'
+    colors.secundario → 'var(--color-secundario)'
+
+  Así, una clase como `text-principal` usa el color del CMS dinámicamente.
+-->
+<html
+  lang="es"
+  data-theme="light"
+  style={`--color-principal: ${colorPrincipal}; --color-secundario: ${colorSecundario};`}
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{titulo} | Intégrate</title>
+  </head>
+
+  <body class="min-h-screen bg-white text-slate-800 antialiased">
+    <!-- ── Header / Navbar ────────────────────────────────────────────────── -->
+    <header class="sticky top-0 z-50 w-full bg-[#EBF1F9] shadow-sm">
+      <div
+        class="max-w-7xl mx-auto h-24 flex items-center justify-between px-6 relative"
+      >
+        <!-- Logo -->
+        <a href="/" class="absolute left-6 top-1/2 -translate-y-1/2">
+          <img
+            src="/images/Logo%20HR%20Integrate.svg"
+            alt="Integrate"
+            style="
+          height: 200px;
+          width: auto;
+          display: block;
+        "
+          />
+        </a>
+
+        <!-- Espaciador para no tapar menú -->
+        <div style="width: 420px;"></div>
+
+        <!-- Menú -->
+        <nav class="hidden md:flex items-center gap-12">
+          <a href="#inicio" class="font-medium text-[22px] text-slate-700">
+            Inicio
+          </a>
+
+          <a
+            href="#soluciones"
+            class="font-bold text-[22px] text-slate-800 border-b-4 border-yellow-500"
+          >
+            Soluciones
+          </a>
+
+          <a href="#nosotros" class="font-medium text-[22px] text-slate-700">
+            Nosotros
+          </a>
+
+          <a href="#contactos" class="font-medium text-[22px] text-slate-700">
+            Contactos
+          </a>
+        </nav>
+        <button
+          class="w-12 h-12 rounded-full bg-[#2957A4] text-white flex items-center justify-center shadow-md"
+        >
+          <MessageCircleMore size={24} />
+        </button>
+      </div>
+    </header>
+  </body>
+</html>
+
+<!-- ── Contenido principal ─────────────────────────────────────────────── -->
+<main class="overflow-x-hidden">
+  <slot />
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────── -->
+<footer class="relative bg-[#f3f3f3] overflow-hidden">
+  <!-- Contenido principal -->
+  <div class="max-w-6xl mx-auto px-8 pt-16 pb-20">
+    <!-- Frase -->
+    <div class="flex justify-center mb-16">
+      <div
+        class="px-8 py-4 border border-blue-200 rounded-2xl text-gray-600 text-xl"
+      >
+        Cuentas Claras, negocios Exitosos
+      </div>
+    </div>
+
+    <!-- Columnas -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+      <!-- Acceso rápido -->
+      <div>
+        <h3 class="text-2xl font-bold text-gray-700 mb-6">Acceso Rápido</h3>
+
+        <ul class="space-y-4 text-xl text-gray-600">
+          <li><a href="#">Restaurantes</a></li>
+          <li><a href="#">API Facturación</a></li>
+          <li><a href="#">Gestión ERP</a></li>
+          <li><a href="#">Facturación</a></li>
+        </ul>
+      </div>
+
+      <!-- Recursos -->
+      <div>
+        <h3 class="text-2xl font-bold text-gray-700 mb-6">Recursos</h3>
+
+        <ul class="space-y-4 text-xl text-gray-600">
+          <li><a href="#">Integrate Wiki</a></li>
+        </ul>
+      </div>
+
+      <!-- Síguenos -->
+      <div>
+        <h3 class="text-2xl font-bold text-gray-700 mb-6">Síguenos</h3>
+
+        <ul class="space-y-4 text-xl text-gray-600">
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+
+      <!-- Contacto -->
+      <div>
+        <h3 class="text-2xl font-bold text-gray-700 mb-6">Contacto</h3>
+
+        <p class="text-xl text-gray-600">Integrate.bolivia@gmail.com</p>
+      </div>
+    </div>
+
+    <!-- Logo esquina inferior derecha -->
+    <img
+      src="/images/Logo CN.svg"
+      alt="Integrate"
+      class="absolute bottom-28 right-8 w-[130px] h-auto"
+    />
+  </div>
+
+  <!-- Barra inferior -->
+  <div class="bg-[#061D3A]">
+    <div
+      class="mx-auto px-12 py-8 flex flex-col md:flex-row items-center justify-between gap-4"
+    >
+      <p class="text-white text-lg">
+        INTEGRATE Soluciones Informáticas - Todos los Derechos Reservados
+      </p>
+
+      <a
+        href="/privacidad"
+        class="text-white text-lg hover:opacity-80 transition"
+      >
+        Política de Privacidad
+      </a>
+    </div>
+  </div>
+</footer>

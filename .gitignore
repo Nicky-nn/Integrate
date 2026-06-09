@@ -1,0 +1,24 @@
+# Build output
+dist/
+.output/
+
+# Dependencies
+node_modules/
+
+# Astro generated types
+.astro/
+
+# Local dev
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db

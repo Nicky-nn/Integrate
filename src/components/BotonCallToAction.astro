@@ -1,0 +1,69 @@
+---
+// ─── src/components/BotonCallToAction.astro ─────────────────────────────────
+//
+// Componente MDX inyectable para llamadas a la acción.
+//
+// Uso en un archivo .mdx:
+//   <BotonCallToAction href="/contacto" texto="Solicita una demo" variante="primary" />
+//   <BotonCallToAction href="#servicios" texto="Ver servicios" variante="outline" tamaño="lg" />
+//   <BotonCallToAction href="https://..." texto="Ir al portal" variante="secondary" externo />
+// ────────────────────────────────────────────────────────────────────────────
+
+interface Props {
+  href:      string;
+  texto:     string;
+  variante?: 'primary' | 'secondary' | 'accent' | 'outline' | 'ghost';
+  tamaño?:   'sm' | 'md' | 'lg' | 'xl';
+  externo?:  boolean;
+  clase?:    string;
+}
+
+const {
+  href,
+  texto,
+  variante = 'primary',
+  tamaño   = 'md',
+  externo  = false,
+  clase    = '',
+} = Astro.props;
+
+// Mapeo variante → clases DaisyUI
+// 'primary' y 'secondary' usan las variables CSS de Keystatic vía Tailwind
+const varianteClases = {
+  primary:   'btn-primary   bg-principal   border-principal   text-white   hover:opacity-90',
+  secondary: 'btn-secondary bg-secundario  border-secundario  text-white   hover:opacity-90',
+  accent:    'btn-accent',
+  outline:   'btn-outline   border-principal text-principal   hover:bg-principal hover:text-white',
+  ghost:     'btn-ghost',
+} as const;
+
+const tamañoClases = {
+  sm: 'btn-sm',
+  md: '',
+  lg: 'btn-lg',
+  xl: 'btn-wide btn-lg',
+} as const;
+
+const atributosExternos = externo
+  ? { target: '_blank', rel: 'noopener noreferrer' }
+  : {};
+---
+
+<a
+  href={href}
+  class:list={[
+    'btn',
+    'transition-all duration-200',
+    varianteClases[variante],
+    tamañoClases[tamaño],
+    clase,
+  ]}
+  {...atributosExternos}
+>
+  {texto}
+  {externo && (
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+    </svg>
+  )}
+</a>

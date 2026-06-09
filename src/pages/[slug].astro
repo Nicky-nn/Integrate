@@ -1,0 +1,91 @@
+---
+// ─── src/pages/[slug].astro ─────────────────────────────────────────────────
+//
+// PATRÓN: Página dinámica MDX con componentes inyectables
+//
+// Flujo:
+//   1. getStaticPaths() consulta la colección 'paginas'
+//   2. Filtra borradores en PRODUCCIÓN → no se genera la ruta → sin página pública
+//   3. En DEV → todos visibles para previsualizar borradores
+//   4. render() convierte el contenido MDX a componente React
+//   5. <Content components={...}> inyecta los componentes Astro como tags MDX
+//
+// Uso en el CMS (Keystatic): cuando un empleado marca draft: false y el PR
+// se aprueba en GitHub, el siguiente build incluye esta ruta en el output estático.
+// ────────────────────────────────────────────────────────────────────────────
+
+import { getCollection, render } from 'astro:content';
+import Layout                    from '../layouts/Layout.astro';
+import Alerta                    from '../components/Alerta.astro';
+import BotonCallToAction          from '../components/BotonCallToAction.astro';
+
+// ── getStaticPaths: genera rutas en build-time ──────────────────────────────
+export async function getStaticPaths() {
+  const paginas = await getCollection(
+    'paginas',
+    ({ data }) => {
+      // PRODUCCIÓN → excluye borradores
+      // DEV       → incluye todo (previsualización editorial)
+      if (import.meta.env.PROD) return !data.draft;
+      return true;
+    },
+  );
+
+  return paginas.map((pagina) => ({
+    // En Astro 5 con Content Layer API, el identificador es pagina.id
+    params: { slug: pagina.id },
+    props:  { pagina },
+  }));
+}
+
+// ── Renderiza el contenido MDX ───────────────────────────────────────────────
+const { pagina }  = Astro.props;
+const { Content } = await render(pagina);
+
+// Badge visible sólo en desarrollo para identificar borradores
+const esBorrador = pagina.data.draft;
+---
+
+<Layout titulo={pagina.data.titulo} descripcion={pagina.data.descripcion}>
+
+  <!-- Aviso de borrador — sólo visible en DEV, nunca en build de producción -->
+  {esBorrador && import.meta.env.DEV && (
+    <div class="alert alert-warning max-w-4xl mx-auto mt-6 px-4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+      <span>
+        <strong>BORRADOR</strong> — Esta página no se publicará hasta que un editor apruebe el Pull Request en GitHub.
+      </span>
+    </div>
+  )}
+
+  <article class="container mx-auto max-w-4xl px-4 py-16">
+
+    <!-- Header de la página -->
+    <header class="mb-12 space-y-4 border-b border-base-300 pb-8">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-principal leading-tight">
+        {pagina.data.titulo}
+      </h1>
+      {pagina.data.descripcion && (
+        <p class="text-xl text-base-content/60">{pagina.data.descripcion}</p>
+      )}
+    </header>
+
+    <!-- ── Contenido MDX ────────────────────────────────────────────────────
+         Los componentes se inyectan aquí: en el archivo .mdx puedes usar:
+           <Alerta tipo="info">Texto informativo</Alerta>
+           <BotonCallToAction href="#" texto="Acción" variante="primary" />
+         Sin importar nada — Astro los resuelve vía el prop `components`.
+    ─────────────────────────────────────────────────────────────────────── -->
+    <div class="prose prose-lg max-w-none">
+      <Content
+        components={{
+          Alerta,
+          BotonCallToAction,
+        }}
+      />
+    </div>
+
+  </article>
+</Layout>

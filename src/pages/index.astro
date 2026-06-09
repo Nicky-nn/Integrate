@@ -1,0 +1,835 @@
+---
+import Layout from "../layouts/Layout.astro";
+import {
+  CheckCircle2,
+  Link,
+  Headset,
+  ShieldCheck,
+  BarChart3,
+  Puzzle,
+  Building2,
+} from "lucide-react";
+---
+
+<Layout
+  titulo="Inicio - Integrate"
+  descripcion="Factura, vende y gestiona tu negocio desde un solo sistema. Gestión comercial completa e integraciones ERP a medida para escalar tu negocio."
+>
+  <!-- ── 1. HERO SECTION ────────────────────────────────────────────────── -->
+  <section
+    id="inicio"
+    class="relative bg-white pt-4 lg:pt-8 overflow-hidden min-h-screen flex flex-col"
+  >
+    <div class="container mx-auto max-w-[16000px] px-6 flex-1 flex flex-col">
+      <div class="grid grid-cols-1 lg:grid-cols-2 items-stretch flex-1">
+        <!-- Left -->
+        <div class="relative z-10 mt-20">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="flex items-center">
+              <div
+                class="w-7 h-7 rounded-full bg-[#DDE8BF] border-2 border-white"
+              >
+              </div>
+              <div
+                class="w-7 h-7 rounded-full bg-[#C8B294] border-2 border-white -ml-2"
+              >
+              </div>
+              <div
+                class="w-7 h-7 rounded-full bg-[#7B4B69] border-2 border-white -ml-2"
+              >
+              </div>
+              <div
+                class="w-7 h-7 rounded-full bg-principal border-2 border-white -ml-2"
+              >
+              </div>
+            </div>
+
+            <span class="text-sm font-semibold text-principal">
+              120+ empresas en Bolivia ya facturan con Integrate
+            </span>
+          </div>
+
+          <h1
+            class="text-principal
+        font-black
+        text-[48px]
+        md:text-[56px]
+        lg:text-[72px]
+        xl:text-[70px]
+        leading-[1]
+        tracking-[-0.05em]
+        mb-6
+        max-w-full
+        lg:max-w-[90%]
+        pr-4"
+          >
+            Factura, vende y gestiona tu negocio desde un solo sistema.
+          </h1>
+
+          <p
+            class="text-[24px]
+        leading-[1.2]
+        text-black/70
+        max-w-[650px]
+        mb-10"
+          >
+            Gestión comercial completa e integraciones ERP a medida para escalar
+            tu negocio.
+          </p>
+
+          <div class="flex flex-col items-start gap-4 mb-10">
+            <a
+              href="#empieza"
+              class="btn
+          bg-principal
+          text-white
+          rounded-xl
+          px-5
+          h-16
+          text-[32px]
+          font-extrabold"
+            >
+              Empieza Gratis
+            </a>
+
+            <a
+              href="#demo"
+              class="btn
+      bg-white
+      hover:bg-gray-50
+      text-black
+      border
+      border-black/15
+      rounded-xl
+      min-h-14
+      px-6
+      text-lg
+      font-semibold"
+            >
+              Ver demo
+            </a>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <CheckCircle2 />
+              <span class="text-black/70">Prueba sin Límites</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <CheckCircle2 />
+              <span class="text-black/70">Implementación inmediata</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <CheckCircle2 />
+              <span class="text-black/70">Soporte 24/7</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Content -->
+        <div class="flex flex-col h-full relative z-0">
+          <img
+            src="/images/baseMain/6.png"
+            alt="Sistema Integrate"
+            class="h-full w-auto max-w-none absolute right-0"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="soluciones"
+    class="relative flex flex-col lg:flex-row items-stretch min-h-[500px] bg-[#EBF1F9]"
+  >
+    <!-- Lado izquierdo: imagen y título -->
+    <div
+      class="relative w-full lg:w-1/2 flex items-center px-6 lg:pl-20 lg:pr-10 py-16 lg:py-24"
+    >
+      <!-- Imagen de fondo que se desvanece hacia la derecha -->
+      <div class="absolute inset-0 z-0 overflow-hidden">
+        <img
+          src="/images/baseMain/0.png"
+          alt="Background"
+          class="w-full h-full object-cover object-left opacity-90"
+        />
+        <!-- Máscara de gradiente para difuminar la imagen hacia la derecha y que se funda con el fondo -->
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-white/30 via-[#EBF1F9]/80 to-[#EBF1F9]"
+        >
+        </div>
+        <!-- Aclarado general para que el texto resalte igual que en la imagen -->
+        <div class="absolute inset-0 bg-white/20"></div>
+      </div>
+
+      <!-- Título -->
+      <h2
+        class="relative z-10 text-[3.5rem] md:text-[4.5rem] lg:text-[5rem] font-black leading-[1.05] tracking-tight"
+      >
+        <span class="text-[#325ba8]">Soluciones</span><br />
+        <span class="text-[#131d33]">empresariales</span><br />
+        <span class="text-[#131d33]">integrales</span>
+      </h2>
+    </div>
+
+    <!-- Lado derecho: card y botones -->
+    <div
+      class="relative z-10 w-full lg:w-1/2 flex flex-col items-start justify-center px-6 lg:pr-16 lg:pl-8 py-16 lg:py-24"
+    >
+      <div class="w-full flex flex-col gap-3">
+        <!-- Chevron arriba -->
+        <div class="w-full flex justify-center mb-8">
+          <svg
+            class="w-16 h-16 text-[#325ba8]"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M5 15l7-7 7 7"></path>
+          </svg>
+        </div>
+
+        <!-- Badge "Servicio A" -->
+        <span
+          class="bg-[#000000] text-white text-[25px] font-bold px-4 py-1.5 rounded-md self-start shadow-sm"
+        >
+          Servicio A
+        </span>
+
+        <!-- Card descripción -->
+        <div
+          class="bg-white/40
+    border
+    border-white/60
+    rounded-lg
+    px-6
+    py-5
+    w-full
+    shadow-[0_18px_40px_-15px_rgba(0,0,0,0.25)]"
+        >
+          <p class="text-gray-600 text-[20px] leading-relaxed rounded-[10px]">
+            Nuestra empresa se ha consolidado como la elección preferida para
+            más de 120+ clientes empresariales.
+          </p>
+        </div>
+        <!-- Botón "Ver Características +" -->
+        <div class="w-full flex justify-end mt-2">
+          <button
+            class="bg-principal hover:bg-[#4678c2] text-white text-[20px] font-semibold px-6 py-2.5 rounded-[10px] transition-colors shadow-sm"
+          >
+            Ver Características +
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3. SERVICIOS (Tarjetas con Imágenes y Nuevo Grid) ────────────────────────────── -->
+  <section class="py-14 bg-white relative">
+    <div class="w-full px-4 lg:px-8">
+      <!-- Título -->
+      <div class="flex justify-center mb-12">
+        <span
+          class="bg-principal text-white font-bold text-lg px-10 py-3 rounded-2xl shadow-md text-[35px]"
+        >
+          Servicios
+        </span>
+      </div>
+
+      <!-- Grid -->
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 lg:grid-rows-5 gap-4 lg:gap-6 lg:h-[700px]"
+      >
+        <!-- Logo central -->
+        <div
+          class="hidden lg:flex items-center justify-center z-20 lg:[grid-area:3/3/4/4] w-full h-full"
+        >
+          <img
+            src="/images/Logo CN.svg"
+            alt="Integrate Logo"
+            class="w-[200px] h-[200px] object-contain"
+          />
+        </div>
+
+        <!-- TARJETA 1: Api de Facturación (imagen derecha, sin espejo) -->
+        <div
+          class="relative rounded-3xl overflow-hidden shadow-xl group lg:[grid-area:1/1/3/4] min-h-[250px]"
+        >
+          <img
+            src="/images/baseMain/2.png"
+            alt="iSiPASS"
+            class="absolute top-0 right-0 h-full w-auto transition-transform duration-700 group-hover:scale-105"
+            style="mask-image: linear-gradient(to left, black 60%, transparent 100%); -webkit-mask-image: linear-gradient(to left, black 60%, transparent 100%);"
+          />
+          <div
+            class="absolute inset-0 bg-[#EBF1F9]/60 group-hover:bg-[#EBF1F9]/50 transition-colors duration-500"
+          >
+          </div>
+          <div
+            class="relative z-10 p-6 lg:p-8 flex flex-col justify-between h-full"
+          >
+            <div>
+              <h3 class="font-black text-[2.5rem] text-[#1a3fa0] leading-tight">
+                Api de Facturación
+              </h3>
+              <p
+                class="text-[1.3rem] text-gray-700 mt-3 max-w-md font-medium leading-none"
+              >
+                Infraestructura de facturación masiva diseñada para conectar con
+                cualquier entorno: desde ERPs comerciales hasta desarrollos a
+                medida.
+              </p>
+            </div>
+            <div class="flex justify-between items-end mt-6">
+              <div class="flex flex-col items-start gap-1">
+                <img
+                  src="/images/isipass.svg"
+                  alt="iSiPASS"
+                  class="h-8 w-auto"
+                />
+              </div>
+              <a
+                href="#"
+                class="bg-[#1a3fa0] text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow-md hover:bg-[#15307a] transition"
+                >→ Ver</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 2: Gestión Restaurantes (imagen izquierda CON espejo + zoom manteniendo espejo) -->
+        <div
+          class="relative rounded-3xl p-6 lg:p-8 flex flex-col justify-between overflow-hidden shadow-xl group lg:[grid-area:1/4/4/6] min-h-[250px]"
+        >
+          <img
+            src="/images/baseMain/5.png"
+            alt="inResto"
+            class="absolute top-0 left-0 h-full w-auto -scale-x-100 transition-transform duration-700 group-hover:[transform:scaleX(-1)_scale(1.05)]"
+            style="
+    mask-image: linear-gradient(to left, black 0%, black 20%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0.1) 55%, transparent 65%);
+    -webkit-mask-image: linear-gradient(to left, black 0%, black 20%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0.1) 55%, transparent 65%);
+  "
+          />
+          <div
+            class="absolute inset-0 bg-[#EBF1F9]/60 group-hover:bg-[#EBF1F9]/50 transition-colors duration-500"
+          >
+          </div>
+          <div class="relative z-10 pl-[40%] lg:pl-[35%] text-right">
+            <h3 class="font-black text-[2.5rem] text-[#1a3fa0] leading-tight">
+              Gestión de Ventas para Restaurantes
+            </h3>
+          </div>
+          <div class="relative z-10 mt-6 pl-[40%] lg:pl-[35%]">
+            <div class="flex flex-col items-end">
+              <img
+                src="/images/in resto.svg"
+                alt="inResto"
+                class="h-14 w-auto"
+                id="inresto-logo"
+              />
+              <p
+                class="text-[1.3rem] text-gray-700 mt-2 leading-relaxed font-medium text-right leading-none"
+                style="max-width: 180px; text-align: justify;"
+              >
+                Software especializado para ordenar tu cocina y auditar tu caja.
+              </p>
+            </div>
+            <div class="flex justify-end mt-5">
+              <a
+                href="#"
+                class="bg-[#1a3fa0] text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow-md hover:bg-[#15307a] transition"
+                >→ Ver</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 3: Gestión Inventarios (imagen izquierda CON espejo + zoom manteniendo espejo) -->
+        <div
+          class="relative rounded-3xl p-6 lg:p-8 flex flex-col justify-between overflow-hidden shadow-xl group lg:[grid-area:4/3/6/6] min-h-[250px]"
+        >
+          <img
+            src="/images/baseMain/3.png"
+            alt="inCore"
+            class="absolute top-0 left-0 h-full w-auto -scale-x-100 transition-transform duration-700 group-hover:[transform:scaleX(-1)_scale(1.05)]"
+            style="mask-image: linear-gradient(to left, black 60%, transparent 100%); -webkit-mask-image: linear-gradient(to left, black 60%, transparent 100%);"
+          />
+
+          <div
+            class="absolute inset-0 bg-[#EBF1F9]/60 group-hover:bg-[#EBF1F9]/50 transition-colors duration-500"
+          >
+          </div>
+
+          <div class="relative z-10 pl-[50%]">
+            <h3 class="font-black text-[2.5rem] text-[#1a3fa0] leading-tight">
+              Gestión de Ventas e Inventarios:
+            </h3>
+
+            <p
+              class="text-[1.3rem] text-gray-700 mt-2 leading-relaxed font-medium leading-none"
+            >
+              El ERP más completo para controlar tu inventario y tu flujo de
+              caja.
+            </p>
+
+            <!-- Logo y botón en la misma línea -->
+            <div class="flex items-center justify-between mt-4">
+              <img src="/images/in core.svg" alt="inCore" class="h-10 w-auto" />
+
+              <a
+                href="#"
+                class="bg-[#1a3fa0] text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow-md hover:bg-[#15307a] transition"
+              >
+                → Ver
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 4: Facturación (imagen derecha, sin espejo) -->
+        <div
+          class="relative rounded-3xl p-6 lg:p-8 flex flex-col justify-between overflow-hidden shadow-xl group lg:[grid-area:3/1/6/3] min-h-[250px]"
+        >
+          <img
+            src="/images/baseMain/4.png"
+            alt="inPro"
+            class="absolute top-0 right-0 h-full w-auto transition-transform duration-700 group-hover:scale-105"
+            style="mask-image: linear-gradient(to left, black 60%, transparent 100%); -webkit-mask-image: linear-gradient(to left, black 60%, transparent 100%);"
+          />
+          <div
+            class="absolute inset-0 bg-[#EBF1F9]/60 group-hover:bg-[#EBF1F9]/50 transition-colors duration-500"
+          >
+          </div>
+
+          <div class="relative z-10 pr-[50%]">
+            <h3 class="font-black text-[2.5rem] text-[#1a3fa0] leading-tight">
+              Facturación
+            </h3>
+            <p
+              class="text-[1.3rem] text-gray-700 mt-3 leading-relaxed font-medium leading-none"
+            >
+              Facturación ágil y sin límites. Genera comprobantes al instante
+              desde cualquier dispositivo.
+            </p>
+            <img src="/images/in pro.svg" alt="inPro" class="h-8 w-auto mt-6" />
+            <div class="flex justify-start mt-5">
+              <a
+                href="#"
+                class="bg-[#1a3fa0] text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow-md hover:bg-[#15307a] transition"
+                >→ Ver</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 4. SOFTWARE QUE SIMPLIFICA TU NEGOCIO ───────────────────────────── -->
+  <section class="py-24 bg-slate-50 border-t border-slate-100">
+    <div class="w-full px-4 lg:px-8">
+      <div
+        class="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr_1fr] gap-6 lg:gap-8 font-sans items-stretch"
+      >
+        <!-- Fila 1 - Izquierda (API flexible, estilo original) -->
+        <div class="p-8">
+          <div
+            class="w-14 h-14 bg-principal/10 text-principal flex items-center justify-center mb-6"
+          >
+            <Link />
+          </div>
+          <p class="font-bold text-[30px] text-principal">API flexible</p>
+          <p class="text-slate-600 text-[25px] leading-relaxed leading-none">
+            Integra fácilmente con sistemas contables, tiendas online y más,
+            manteniendo tus procesos unificados.
+          </p>
+        </div>
+
+        <!-- Centro - ocupa filas 1 y 2 (sin cambios) -->
+        <div
+          class="row-span-2 flex flex-col items-center justify-center text-center px-10 py-12 rounded-[2.5rem] text-white relative overflow-hidden"
+        >
+          <div class=""></div>
+
+          <div class="relative z-10 flex flex-col items-center">
+            <span
+              class="bg-secundario text-slate-900 text-sm font-bold px-6 py-2 rounded-full mb-8 uppercase tracking-widest shadow-sm"
+              >Porqué Elegirnos</span
+            >
+            <h2
+              class="text-[55px] font-extrabold leading-tight mb-6 text-principal"
+            >
+              Software que simplifica tu negocio
+            </h2>
+            <p class="text-slate-900 text-[25px] leading-relaxed leading-none">
+              Creamos software pensado para simplificar tu gestión diaria. Desde
+              la facturación hasta la operación completa de tu negocio, todo
+              conectado y seguro.
+            </p>
+          </div>
+        </div>
+
+        <!-- Fila 1 - Derecha (Soporte Humano) - ahora con estilo API flexible -->
+        <div class="p-8">
+          <div
+            class="w-14 h-14 bg-principal/10 text-principal flex items-center justify-center mb-6"
+          >
+            <Headset />
+          </div>
+          <p class="font-bold text-[30px] text-principal">Soporte Humano</p>
+          <p class="text-slate-600 text-[25px] leading-relaxed leading-none">
+            Personas reales que responden de forma clara y directa cuando más lo
+            necesitas.
+          </p>
+        </div>
+
+        <!-- Fila 2 - Izquierda (Seguridad Garantizada) - ahora con estilo API flexible -->
+        <div class="p-8">
+          <div
+            class="w-14 h-14 bg-principal/10 text-principal flex items-center justify-center mb-6"
+          >
+            <ShieldCheck />
+          </div>
+          <p class="font-bold text-[30px] text-principal">
+            Seguridad Garantizada
+          </p>
+          <p class="text-slate-600 text-[25px] leading-relaxed leading-none">
+            Integra fácilmente con sistemas contables, tiendas online y más,
+            manteniendo tus procesos unificados.
+          </p>
+        </div>
+
+        <!-- Fila 2 - Derecha (Información en tiempo REAL) - ahora con estilo API flexible -->
+        <div class="p-8">
+          <div
+            class="w-14 h-14 bg-principal/10 text-principal flex items-center justify-center mb-6"
+          >
+            <BarChart3 />
+          </div>
+          <p class="font-bold text-[30px] text-principal">
+            Información en tiempo REAL
+          </p>
+          <p class="text-slate-600 text-[25px] leading-relaxed leading-none">
+            Ventas, cobros y reportes actualizados al instante en cualquier
+            dispositivo.
+          </p>
+        </div>
+
+        <!-- Fila 3 - Izquierda (Escalable a tu medida) - ahora con estilo API flexible -->
+        <div class="p-8">
+          <div
+            class="w-14 h-14 bg-principal/10 text-principal flex items-center justify-center mb-6"
+          >
+            <Puzzle />
+          </div>
+          <p class="font-bold text-[30px] text-principal">
+            Escalable a tu medida
+          </p>
+          <p class="text-slate-600 text-[25px] leading-relaxed leading-none">
+            Crece sin límites: módulos y funciones que se adaptan al tamaño de
+            tu negocio.
+          </p>
+        </div>
+
+        <!-- Fila 3 - Centro (ícono app, sin cambios) -->
+        <div class="flex items-center justify-center bg-transparent -mt-10">
+          <img
+            src="/images/baseMain/UP.png"
+            class="w-70 object-contain"
+            alt="Integrate Logo"
+          />
+        </div>
+
+        <!-- Fila 3 - Derecha (Gestión centralizada) - ahora con estilo API flexible -->
+        <div class="p-8">
+          <div
+            class="w-14 h-14 bg-principal/10 text-principal flex items-center justify-center mb-6"
+          >
+            <Building2 />
+          </div>
+          <p class="font-bold text-[30px] text-principal">
+            Gestión centralizada
+          </p>
+          <p class="text-slate-600 text-[25px] leading-relaxed leading-none">
+            Administra sucursales, usuarios y roles desde un solo lugar, con
+            control total.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ── 5. CASOS DE ÉXITO ────────────────────────────────────────────────── -->
+  <section class="py-24 bg-[black] text-white overflow-hidden relative">
+    <div class="container mx-auto max-w-7xl px-6 relative z-10">
+      <!-- Titulo principal y Pill -->
+      <div class="mb-16">
+        <span
+          class="inline-block px-4 py-1.5 bg-secundario text-[black] font-bold uppercase rounded-md text-sm mb-4"
+        >
+          Casos de Éxito
+        </span>
+        <h2 class="text-4xl lg:text-5xl font-extrabold mb-4">
+          Porqué Elegirnos <br /> Nuestros Clientes
+        </h2>
+        <p class="text-slate-400 max-w-xl text-lg">
+          Descubre por qué nuestros usuarios destacan la eficiencia,
+          confiabilidad y resultados de nuestras soluciones empresariales.
+          Creamos software pensado para simplificar tu gestión diaria. Desde la
+          facturación hasta la operación completa de tu negocio, todo conectado
+          y seguro.
+        </p>
+      </div>
+
+      <div class="space-y-32">
+        <!-- Caso 1 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="relative">
+            <!-- decorative outline box -->
+            <div
+              class="absolute -inset-4 border border-slate-700 rounded-3xl -z-10"
+            >
+            </div>
+            <img
+              src="/images/baseMain/10.png"
+              alt="Laptop Code API"
+              class="w-full h-auto object-cover rounded-2xl shadow-2xl"
+            />
+          </div>
+          <div class="space-y-6 lg:pl-12">
+            <span class="text-principal font-extrabold text-5xl">01</span>
+            <h3 class="text-3xl font-bold">
+              Facturación de boletos aéreos masiva
+            </h3>
+            <p class="text-slate-400 text-lg leading-relaxed">
+              Descubre cómo una aerolínea automatizó 100% su facturación de
+              boletos mediante nuestra API especializada, procesando +5000
+              transacciones diarias sin errores y aumentando ingresos en 40%.
+            </p>
+          </div>
+        </div>
+
+        <!-- Caso 2 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="space-y-6 lg:pr-12 order-2 lg:order-1">
+            <span class="text-principal font-extrabold text-5xl">02</span>
+            <h3 class="text-3xl font-bold">Cadena de Restaurantes</h3>
+            <p class="text-slate-400 text-lg leading-relaxed">
+              Conoce cómo una cadena de 15 restaurantes implementó facturación
+              Compra-Venta, reduciendo tiempo de facturación 70% y mejorando
+              control de inventarios en tiempo real.
+            </p>
+          </div>
+          <div class="relative order-1 lg:order-2">
+            <!-- decorative outline box -->
+            <div
+              class="absolute -inset-4 border border-slate-700 rounded-3xl -z-10"
+            >
+            </div>
+            <img
+              src="/images/baseMain/12.png"
+              alt="Tablet Restaurante"
+              class="w-full h-auto object-cover rounded-2xl shadow-2xl"
+            />
+          </div>
+        </div>
+
+        <!-- Caso 3 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="relative">
+            <!-- decorative outline box -->
+            <div
+              class="absolute -inset-4 border border-slate-700 rounded-3xl -z-10"
+            >
+            </div>
+            <img
+              src="/images/baseMain/11.png"
+              alt="Tablet POS Supermercado"
+              class="w-full h-auto object-cover rounded-2xl shadow-2xl bg-white p-2"
+            />
+          </div>
+          <div class="space-y-6 lg:pl-12">
+            <span class="text-principal font-extrabold text-5xl">03</span>
+            <h3 class="text-3xl font-bold">
+              Supermercado Regional Sistema POS integrado
+            </h3>
+            <p class="text-slate-400 text-lg leading-relaxed">
+              Aprende cómo un supermercado con 8 sucursales implementó nuestro
+              sistema POS con facturación FCV automática, aumentando velocidad
+              de atención 50% y eliminando errores de caja en 98%.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 6. COMUNÍCATE / CONTACTO ────────────────────────────────────────── -->
+  <section id="contactos" class="py-24 bg-slate-50 relative">
+    <div class="container mx-auto max-w-6xl px-6 relative z-10">
+      <div
+        class="bg-[#eff6ff] rounded-[3rem] p-8 lg:p-16 shadow-xl border border-principal/10 flex flex-col lg:flex-row gap-16"
+      >
+        <!-- Izquierda -->
+        <div class="flex-1 space-y-8">
+          <div class="inline-block bg-[#94a3b8] w-24 h-8 rounded-full mb-4">
+          </div>
+          <h2
+            class="text-4xl lg:text-5xl font-extrabold text-[principal] leading-tight"
+          >
+            Empecemos <br /> Comunícate
+          </h2>
+          <p class="text-slate-600 text-lg">
+            Nuestra empresa se ha consolidado como la elección preferida para
+            más de 120+ clientes empresariales.
+          </p>
+
+          <div class="space-y-4 pt-6">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-6 h-6 rounded-full bg-principal text-white flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  ><path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"></path></svg
+                >
+              </div>
+              <span class="text-slate-700 font-bold">Prueba inmediata</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-6 h-6 rounded-full bg-principal text-white flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  ><path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"></path></svg
+                >
+              </div>
+              <span class="text-slate-700 font-bold"
+                >No se requiere tarjeta de crédito</span
+              >
+            </div>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-6 h-6 rounded-full bg-principal text-white flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  ><path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"></path></svg
+                >
+              </div>
+              <span class="text-slate-700 font-bold"
+                >Cambia de plan en cualquier momento</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha (Formulario) -->
+        <div class="flex-1 bg-white rounded-[2rem] p-8 shadow-sm">
+          <div class="flex justify-center mb-8">
+            <img
+              src="/images/Logo%20HR%20Integrate.svg"
+              alt="Integrate"
+              class="h-12"
+            />
+          </div>
+          <h3 class="text-center font-bold text-slate-800 text-xl mb-6">
+            Contáctanos
+          </h3>
+
+          <form class="space-y-4" onsubmit="event.preventDefault();">
+            <div class="grid grid-cols-2 gap-4">
+              <input
+                type="text"
+                placeholder="Tu nombre*"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-principal"
+                required
+              />
+              <input
+                type="text"
+                placeholder="Nombre de empresa*"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-principal"
+                required
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <input
+                type="email"
+                placeholder="Correo electrónico*"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-principal"
+                required
+              />
+              <input
+                type="tel"
+                placeholder="Número de celular*"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-principal"
+                required
+              />
+            </div>
+            <textarea
+              placeholder="Algo más qué quieras saber?"
+              rows="4"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-principal"
+            ></textarea>
+
+            <div class="flex justify-end pt-2">
+              <button
+                type="submit"
+                class="bg-[principal] text-white font-bold py-3 px-8 rounded-full flex items-center gap-2 hover:bg-blue-900 transition-colors shadow-lg"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5 text-green-400"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  ><path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.22 5.22 0 00-.571-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+                  ></path></svg
+                >
+                Contáctanos
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER SIMPLE ─────────────────────────────────────────────────────── -->
+  <footer class="bg-[black] py-8 border-t border-slate-800">
+    <div class="container mx-auto max-w-7xl px-6 flex justify-end">
+      <img
+        src="/images/Logo%20HR%20Integrate.svg"
+        alt="Integrate"
+        class="h-8 opacity-50 hover:opacity-100 transition-opacity"
+      />
+    </div>
+  </footer>
+</Layout>

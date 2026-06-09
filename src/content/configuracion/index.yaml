@@ -1,0 +1,13 @@
+colorPrincipal: '#1d4ed8'
+colorSecundario: '#eab308'
+logo: /images/logo.svg
+menu:
+  - nombre: Inicio
+    url: '#'
+  - nombre: Servicios
+    url: '#servicios'
+  - nombre: Clientes
+    url: '#clientes'
+  - nombre: Contacto
+    url: '#contacto'
+
