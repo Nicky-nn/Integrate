@@ -27,9 +27,16 @@ export default defineConfig({
     mdx(),
 
     // keystatic() inyecta automáticamente:
-    //   GET /keystatic/*       → Admin UI (client-side React)
-    //   ALL /api/keystatic/*   → REST API del CMS
+    //   GET /keystatic/* → Admin UI (client-side React)
+    //   ALL /api/keystatic/* → REST API del CMS
     // Las rutas del admin usan prerender = false (SSR) con el adaptador Node
     keystatic(),
   ],
+
+  // 👇 AQUÍ ESTÁ EL CÓDIGO NUEVO PARA PERMITIR EL TÚNEL DE CLOUDFLARE
+  vite: {
+    server: {
+      allowedHosts: true
+    }
+  }
 });
